@@ -3,10 +3,10 @@
   "artifacts": [
     {
       "name": "@f5-sales-demo/docs-theme",
-      "version": "4.14.4",
-      "file": "docs-theme-4.14.4.tgz",
-      "integrity": "sha512-OjunzDGiCYTcgYF4zgDE7biMfgFwubA08D4oFmidiidZplyJPzmt5JdZN+GHiwUTp7FcZ4A1INrpo/tfB0eh4g==",
-      "source": "https://registry.npmjs.org/@f5-sales-demo/docs-theme/-/docs-theme-4.14.4.tgz"
+      "version": "4.14.5",
+      "file": "docs-theme-4.14.5.tgz",
+      "integrity": "sha512-YwECPgoYYMEQjg26lcZbZGY/Ywc0jGZpwkG85HnMrRG+Yzc8t7syGVXLbzFBVEgQSbfNGf0+oJ5Ucem+6uAEHA==",
+      "source": "https://registry.npmjs.org/@f5-sales-demo/docs-theme/-/docs-theme-4.14.5.tgz"
     },
     {
       "name": "@f5-sales-demo/starlight-llms-txt",
