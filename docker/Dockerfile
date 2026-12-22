@@ -1,6 +1,5 @@
-FROM node:24-alpine AS builder
+FROM node:26.15.1-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS builder
 # checkov:skip=CKV_DOCKER_2:Build container runs to completion and exits
-# checkov:skip=CKV_DOCKER_7:Major version pin receives Alpine security patches
 LABEL org.opencontainers.image.description="docs-builder"
 WORKDIR /app
 
