@@ -20,7 +20,7 @@ jobs:
   docs:
     uses: f5-sales-demo/docs-control/.github/workflows/github-pages-deploy.yml@276b522810ed9fb3d91c9762d874a600fa637bbe
     with:
-      builder-image: ghcr.io/f5-sales-demo/docs-builder@sha256:049219671eb53fb884af5a529ab638ba01894492ac6918da76bc17a069607e72
+      builder-image: ghcr.io/f5-sales-demo/docs-builder@sha256:ab3f2aa8e8acbf438e8a97804e3661ca91093720960a2388f9cb30a57371a26d
       content-ref: ${{ github.sha }}
       socketless_runner_label: docs-socketless
       container_build_runner_label: docs-container-build
