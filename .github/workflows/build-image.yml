@@ -29,6 +29,12 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Select the approved Node.js release
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+          package-manager-cache: false
+
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
 
@@ -93,6 +99,7 @@ jobs:
           PILOT_IMAGE: ${{ env.PILOT_IMAGE }}
         run: |
           set -euo pipefail
+          test "$(docker run --rm --pull=never --entrypoint node "$PILOT_IMAGE" --version)" = "v$(cat .node-version)"
           output="$RUNNER_TEMP/docs-builder-pilot-output"
           mkdir -p "$output"
           chmod 0777 "$output"
@@ -193,6 +200,7 @@ jobs:
           mkdir -p "$output"
           chmod 0777 "$output"
           docker pull "$image"
+          test "$(docker run --rm --pull=never --entrypoint node "$image" --version)" = "v$(cat .node-version)"
           docker run --rm --pull=never \
             -e DOCS_TITLE='Docs Builder Published Image' \
             -e DOCS_DESCRIPTION='ARC digest smoke test' \
