@@ -70,8 +70,8 @@ action_steps = [step for step in steps if "uses" in step]
 if not all(re.fullmatch(r"[^@]+@[0-9a-f]{40}", step["uses"]) for step in action_steps):
     raise SystemExit("image build actions must be pinned to full commit SHAs")
 required_actions = {
-    "docker/setup-qemu-action@96fe6ef7f33517b61c61be40b68a1882f3264fb8",
-    "docker/setup-buildx-action@37fe631027851001ddb9b187196cc803df7f5f0e",
+    "docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1",
+    "docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069",
 }
 if not required_actions <= {step["uses"] for step in action_steps}:
     raise SystemExit("pinned QEMU and Buildx setup actions are required")
